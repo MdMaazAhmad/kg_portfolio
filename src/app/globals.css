@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* Custom styles that complement Tailwind CSS */
+
+body {
+  background-color: #000;
+  margin: 0;
+  color: #fff;
+  overflow-x: hidden !important;
+}
+
+/* Glitch effect for service overlay text */
+.glitch-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.glitch-link::before,
+.glitch-link::after {
+  content: attr(data-glitch);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.glitch-link::before {
+  color: #00ffff;
+  z-index: -1;
+}
+
+.glitch-link::after {
+  color: #ff00ff;
+  z-index: -2;
+}
+
+.glitch-link:hover::before {
+  animation: glitchEffect 0.3s ease-in-out both 5;
+}
+
+.glitch-link:hover::after {
+  animation: glitchEffect 0.3s ease-in-out reverse both 5;
+}
+
+@keyframes glitchEffect {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Custom scrolling animation for footer */
+@keyframes sparkle-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.3);
+    opacity: 0;
+  }
+}
+/* Header.css - Additional styles for the header component */
+
+/* Ensure proper z-index layering */
+.header-dropdown {
+  z-index: 2000 !important;
+}
+
+/* Smooth dropdown animation */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes dropdownFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Apply animations to dropdown */
+.dropdown-enter {
+  animation: dropdownFadeIn 0.3s ease-out;
+}
+
+.dropdown-exit {
+  animation: dropdownFadeOut 0.3s ease-out;
+}
+
+/* Mobile menu slide animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.mobile-menu-enter {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.mobile-menu-exit {
+  animation: slideOutRight 0.3s ease-out;
+}
+
+/* Ensure dropdown is properly positioned on desktop */
+@media (min-width: 1024px) {
+  .desktop-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2000;
+  }
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 1023px) {
+  .mobile-dropdown {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none;
+    background-color: rgb(3, 7, 18) !important;
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+/* Logo specific styling to match your original */
+.logo-img {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+.burst-star {
+  position: absolute;
+  font-size: 16px;
+  color: #fff;
+  text-shadow: 0 0 8px #fff;
+  animation: sparkle-fly 0.8s ease-out forwards;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* AOS animation setup */
+.service-item[data-aos] {
+  opacity: 0;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Responsive video styling */
+@media (max-width: 576px) {
+  .hero-section .hero-background-video {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 55vh !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    z-index: 0 !important;
+    margin-top: 25px !important;
+    border-radius: 50px !important;
+    overflow: hidden !important;
+  }
+}
